@@ -1,15 +1,13 @@
 import {Component, inject} from '@angular/core';
-import {FilmService} from '../services/film-service';
-import {MatCard, MatCardModule} from '@angular/material/card';
-import {Film} from '../interfaces/film';
+import { FilmService } from '../../services/film-service';
+import { Film } from '../../interfaces/film';
 
 @Component({
   selector: 'app-liste',
   imports: [
-    MatCardModule
   ],
   templateUrl: './liste.html',
-  styleUrl: './liste.scss'
+  styleUrl: './liste.css'
 })
 export class Liste {
   private filmService = inject(FilmService);

@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-gestion',
   imports: [],
   templateUrl: './gestion.html',
-  styleUrl: './gestion.scss'
+  styleUrl: './gestion.css'
 })
 export class Gestion {
 

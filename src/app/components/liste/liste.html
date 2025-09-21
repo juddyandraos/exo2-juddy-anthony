@@ -1,0 +1,19 @@
+<div class="pt-20 pb-20">
+@for(film of films ; track film.titre ; let index = $index){
+  <div (click)="selectFilm(index)" class="bg-white rounded-xl shadow-md p-6 m-4">
+    <h3 class="text-xl font-bold text-gray-800 text-center">
+      {{ film.titre }}
+    </h3>
+  </div>
+}
+@if(selectedFilm){
+  <div class=" max-w-sm mx-auto bg-white rounded-xl shadow-md overflow-hidden text-center">
+    <div class="p-6">
+      <h3 class="text-xl font-bold text-gray-800">{{selectedFilm.titre}}</h3>
+    </div>
+    <div class="flex justify-center mb-10">
+      <img class="max-w-full max-h-full object-contain" [src]="selectedFilm.affiche"/>
+    </div>
+  </div>
+}
+</div>
