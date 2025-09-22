@@ -1,6 +1,6 @@
 <div class="pt-20 pb-20">
 @for(film of films ; track film.titre ; let index = $index){
-  <div (click)="selectFilm(index)" class="bg-white rounded-xl shadow-md p-6 m-4">
+  <div (click)="selectFilm(index)" class="bg-white rounded-xl hover:bg-gray-100 hover:cursor-pointer shadow-md p-6 m-4">
     <h3 class="text-xl font-bold text-gray-800 text-center">
       {{ film.titre }}
     </h3>

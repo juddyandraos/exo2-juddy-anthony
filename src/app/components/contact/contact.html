@@ -1,1 +1,34 @@
-<p>contact works!</p>
+<div class="pt-20 pb-20">
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+    <div class="bg-white rounded-xl shadow-md p-6 m-4">
+    <label for="prenom" class="block text-gray-700 text-sm font-bold mb-2">Prénom</label>
+    <input id="prenom" type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="prenom">
+    </div>
+    <div class="bg-white rounded-xl shadow-md p-6 m-4">
+    <label for="nom" class="block text-gray-700 text-sm font-bold mb-2">Nom</label>
+    <input id="nom" type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="nom">
+    </div>
+    <div class="bg-white rounded-xl shadow-md p-6 m-4">
+    <label for="age" class="block text-gray-700 text-sm font-bold mb-2">Age</label>
+    <input id="age" type="number" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="age">
+    </div>
+    <div class="bg-white rounded-xl shadow-md p-6 m-4">
+    <label for="cacher-mail" class="block text-gray-700 text-sm font-bold mb-2">Cacher l'adresse mail</label>
+    <input id="cacher-mail" type="checkbox" formControlName="cacherMail">
+    </div>
+    @if (!isHidden){
+      <div class="bg-white rounded-xl shadow-md p-6 m-4">
+      <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Adresse Mail</label>
+      <input id="email" type="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="email">
+      </div>
+    }
+    <div class="bg-white rounded-xl shadow-md p-6 m-4">
+    <label for="commentaire" class="block text-gray-700 text-sm font-bold mb-2">Commentaire</label>
+      <textarea id="commentaire" type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"  formControlName="commentaire"></textarea>
+    </div>
+
+    <button type="submit" [disabled]="!contactForm.valid" class="m-4 bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:bg-gray-300" >
+      Envoyer
+    </button>
+  </form>
+</div>

@@ -1,1 +1,44 @@
-<p>gestion works!</p>
+<div class="pt-20 pb-20">
+@if(contactService.contactInfo.prenom!=''){
+<h2 class="text-xl font-bold m-4">Vos coordonnées: </h2>
+  <div class="bg-white rounded-xl shadow-md p-6 m-4">
+    <div class="flex">
+      <h3 class="text-l font-bold text-gray-800 text-center mr-1">
+        Prénom:
+      </h3>
+      <p class="font-normal">{{contactService.contactInfo.prenom}}</p>
+    </div>
+
+    <div class="flex">
+      <h3 class="text-l font-bold text-gray-800 text-center mr-1">
+        Nom:
+      </h3>
+      <p class="font-normal">{{contactService.contactInfo.nom}}</p>
+    </div>
+    @if(contactService.contactInfo.age){
+    <div class="flex">
+      <h3 class="text-l font-bold text-gray-800 text-center mr-1">
+        Age:
+      </h3>
+      <p class="font-normal">{{contactService.contactInfo.age}}</p>
+    </div>
+    }
+    @if(contactService.contactInfo.email != ''){
+      <div class="flex">
+        <h3 class="text-l font-bold text-gray-800 text-center mr-1">
+          Email:
+        </h3>
+        <p class="font-normal">{{contactService.contactInfo.email}}</p>
+      </div>
+    }
+    <div class="flex">
+      <h3 class="text-l font-bold text-gray-800 text-center mr-1">
+        Commentaire:
+      </h3>
+      <p class="font-normal">{{contactService.contactInfo.commentaire}}</p>
+    </div>
+  </div>
+}@else {
+  <app-error></app-error>
+}
+</div>
